@@ -1,7 +1,0 @@
-Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights:   4%|4         | 21/479 [00:00<00:02, 206.71it/s]Loading weights:  11%|#1        | 54/479 [00:00<00:01, 277.55it/s]Loading weights:  17%|#7        | 82/479 [00:00<00:01, 245.11it/s]Loading weights:  25%|##4       | 119/479 [00:00<00:01, 279.08it/s]Loading weights:  31%|###       | 148/479 [00:00<00:01, 215.71it/s]Loading weights:  36%|###5      | 172/479 [00:00<00:01, 190.87it/s]Loading weights: 100%|##########| 479/479 [00:00<00:00, 573.49it/s]
-Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  32%|###2      | 244/762 [00:00<00:00, 2417.79it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 6221.71it/s]
-Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  33%|###3      | 255/762 [00:00<00:00, 2539.93it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 6309.50it/s]
-Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|##########| 398/398 [00:00<00:00, 32137.79it/s]
-C:\deep\ws\bits_pilani\conversational_genai\heritage-tour-guide\scripts\hear.py:19: WavFileWarning: Chunk (non-data) not understood, skipping it.
-  sr, x = wavfile.read(path)
-  (ack) Got your photo, checking...

@@ -1,5 +1,6 @@
 # builds MP2.ipynb (D1) from the .py files: each file = one code cell, with a short markdown cell before it
-import nbformat as nbf
+import os, nbformat as nbf
+BASE = os.path.dirname(os.path.abspath(__file__))   # the .py sources live next to this script
 CELLS = [
 ("# HeritageGuide Tour Bot (MP2, Variant 11)\n\n**DEEPAK GARG - 2025pam1503** - English + Hindi\n\nRun all cells top to bottom. Needs Ollama running with `llama3.2` and `qwen2.5vl:3b`.", None),
 ("# 1. Setup\nPinned models and thresholds. Change `LLM` / `VLM` with environment variables if needed.", "config.py"),
@@ -19,10 +20,10 @@ nb.cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('logs', exist_ok=Tr
 for md, f in CELLS[1:]:
     nb.cells.append(nbf.v4.new_markdown_cell(md))
     if f == "DEMO":
-        src = open("turn.py", encoding="utf-8").read().split('if __name__ == "__main__":')[1]
+        src = open(os.path.join(BASE, "turn.py"), encoding="utf-8").read().split('if __name__ == "__main__":')[1]
         src = "\n".join(l[4:] for l in src.splitlines()[1:]) + "\nfor rec in c['log'][-3:]:\n    print(rec['speech'])\n"
         nb.cells.append(nbf.v4.new_code_cell(src.replace("import os; os.makedirs('logs', exist_ok=True)\n", "")))
     else:
-        src = open(f, encoding="utf-8").read().split('if __name__ == "__main__":')[0]
+        src = open(os.path.join(BASE, f), encoding="utf-8").read().split('if __name__ == "__main__":')[0]
         nb.cells.append(nbf.v4.new_code_cell(src.rstrip()))
 nbf.write(nb, "MP2.ipynb"); print("MP2.ipynb:", len(nb.cells), "cells")

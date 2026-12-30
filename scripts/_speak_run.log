@@ -1,22 +1,0 @@
-C:\Users\aayra\.conda\envs\genai\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\aayra\.cache\huggingface\hub\models--facebook--mms-tts-eng. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
-To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-  warnings.warn(message)
-C:\Users\aayra\.conda\envs\genai\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\aayra\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
-To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-  warnings.warn(message)
-Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 8463.02it/s]
-C:\Users\aayra\.conda\envs\genai\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\aayra\.cache\huggingface\hub\models--facebook--mms-tts-hin. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
-To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
-  warnings.warn(message)
-Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  99%|#########9| 757/762 [00:00<00:00, 7568.89it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 7599.03it/s]
-en Entry is seventyfive rupees and it is open till six thirty pm
-  audio: tuple
-hi Traceback (most recent call last):
-  File "C:\deep\ws\bits_pilani\conversational_genai\heritage-tour-guide\scripts\speak.py", line 47, in <module>
-    print(lang, normalise(txt, lang))
-    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\aayra\.conda\envs\genai\Lib\encodings\cp1252.py", line 19, in encode
-    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
-           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-UnicodeEncodeError: 'charmap' codec can't encode characters in position 9-15: character maps to <undefined>
-DONE 

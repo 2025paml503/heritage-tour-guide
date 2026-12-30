@@ -47,7 +47,7 @@ def plan_route(args: RouteArgs):
     stops = [MON[s] for s in args.stops]
     route = [PLACES[args.start]] + stops
     total_distance = sum(km((route[i]["lat"], route[i]["lon"]), (route[i+1]["lat"], route[i+1]["lon"])) for i in range(len(route)-1))
-    return dict(start=route[0]["en"], stops=[s["en"] for s in stops], total_distance_km=round(total_distance, 2))
+    return dict(id="DB:route", start=route[0]["en"], stops=[s["en"] for s in stops], total_distance_km=round(total_distance, 2))
 
 def book_tickets(args: BookArgs):
     m = MON[args.name]

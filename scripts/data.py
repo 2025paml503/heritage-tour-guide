@@ -34,3 +34,12 @@ PLACES = {
 		en="New Delhi Railway Station", hi="नई दिल्ली रेलवे स्टेशन", city="Delhi", lat=28.6420, lon=77.2207
 	),
 }
+
+def mentioned(text):
+    """ids of monuments named in a text(English or Hindi name, case insensitive)"""
+    t = text.lower()
+    return [k for k, m in MON.items() if m["en"].lower() in t or m["hi"] in text or k.replace("_", " ") in t]
+
+
+if __name__ == "__main__":
+    print(mentioned("Plan a route to the red fort and Taj Mahal")) 

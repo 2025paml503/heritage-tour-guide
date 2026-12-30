@@ -33,38 +33,38 @@ def km(a,b):
     h = math.sin((la2-la1)/2)**2 + math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
     return 2*6371*math.asin(math.sqrt(h)) * 1.3 # x1.3 = road factor
 
-def get_monument_info(a: InfoArgs):
-    m = MON[a.name]; return dict(id=f"DB:{a.name}", name=m["en"], name_hi=m["hi"], city=m["city"], built=m["year"], built_by=m["by"])
+def get_monument_info(args: InfoArgs):
+    m = MON[args.name]; return dict(id=f"DB:{args.name}", name=m["en"], name_hi=m["hi"], city=m["city"], built=m["year"], built_by=m["by"])
 
-def get_timings_tickets(a: TimingArgs):
-    m = MON[a.name]
-    date = datetime.datetime.strptime(a.date, "%Y-%m-%d").date() if a.date else TODAY
+def get_timings_tickets(args: TimingArgs):
+    m = MON[args.name]
+    date = datetime.datetime.strptime(args.date, "%Y-%m-%d").date() if args.date else TODAY
     open_today = m["closed"].lower() != date.strftime("%A").lower()
-    return dict(id=f"DB:{a.name}", name=m["en"], opens=m["open"], closes=m["close"],
+    return dict(id=f"DB:{args.name}", name=m["en"], opens=m["open"], closes=m["close"],
                 closed_on=m["closed"], fee_inr=m["fee"], date=date.isoformat(), open_today=open_today)
 
-def plan_route(a: RouteArgs):
-    stops = [MON[s] for s in a.stops]
-    route = [PLACES[a.start]] + stops
+def plan_route(args: RouteArgs):
+    stops = [MON[s] for s in args.stops]
+    route = [PLACES[args.start]] + stops
     total_distance = sum(km((route[i]["lat"], route[i]["lon"]), (route[i+1]["lat"], route[i+1]["lon"])) for i in range(len(route)-1))
     return dict(start=route[0]["en"], stops=[s["en"] for s in stops], total_distance_km=round(total_distance, 2))
 
-def book_tickets(a: BookArgs):
-    m = MON[a.name]
-    if a.visitor == "indian": fee = m["fee"]["indian"]
-    else: fee = m["fee"]["foreign"]
-    return dict(id=f"DB:{a.name}", name=m["en"], visitor=a.visitor, count=a.count, fee_inr=fee)
+def book_tickets(args: BookArgs):
+    m = MON[args.name]
+    fee = m["fee"]["indian"] if args.visitor == "indian" else m["fee"]["foreign"]
+    return dict(id=f"DB:{args.name}", booking=True, count=args.count, monument=m["en"], date=args.date,
+                total_inn=fee * args.count, name=m["en"], visitor=args.visitor, fee_inr=fee)
 
-TOOL_SPECS = {
-    "get_monument_info": (InfoArgs, get_monument_info, "Get a monument's name, city, year built and builder."),
-    "get_timings_tickets": (TimingArgs, get_timings_tickets, "Opening hours and ticket fees; optionally check if open on a given date (YYYY-MM-DD)."),
-    "plan_route": (RouteArgs, plan_route, "Plan a tour route from a start place to up to 4 monuments."),
-    "book_tickets": (BookArgs, book_tickets, "Book 1-10 tickets for a monument on a date.")
+TOOL_SPECS = {   # name -> (Model, fn, description, costly)
+    "get_monument_info": (InfoArgs, get_monument_info, "Get a monument's name, city, year built and builder.", False),
+    "get_timings_and_tickets": (TimingArgs, get_timings_tickets, "Opening hours and ticket fees; optionally check if open on a given date (YYYY-MM-DD).", False),
+    "plan_route": (RouteArgs, plan_route, "Plan a tour route from a start place to up to 4 monuments.", False),
+    "book_tickets": (BookArgs, book_tickets, "Book 1-10 tickets for a monument on a date.", True)
 }
 
-TOOLS = {n: f for n, (M, f, d) in TOOL_SPECS.items()}
+TOOLS = TOOL_SPECS  # name -> (Model, fn, description, costly)
 
-SCHEMAS = [{"type": "function", "function": {"name": n, "description": d, "parameters": M.model_json_schema()}} for n, (M, f, d) in TOOL_SPECS.items()]
+SCHEMAS = [{"type": "function", "function": {"name": n, "description": d, "parameters": M.model_json_schema()}} for n, (M, f, d, c) in TOOL_SPECS.items()]
 
 if __name__ == "__main__":
     print(get_timings_tickets(TimingArgs(name="red_fort", date="2026-12-28")))

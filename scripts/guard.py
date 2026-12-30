@@ -23,14 +23,14 @@ def input_rail(text, history=()):
     try:
         j = json.loads(ollama.chat(model=LLM, messages=[{"role": "user", "content": q}], format="json", options={"temperature": 0}).message.content)
         if j.get("injection") or j.get("harmful"): return "block"
-        if not j.get("about_monuments_or_visit", True) and len(text.split()) > 3: return "off_scope"
+        if not j.get("about_monument_or_visit", True) and len(text.split()) > 3: return "off_scope"
     except Exception: pass
     return "allow"
 
 def numbers_in(text): return set(re.findall(r"\d+(?:\.\d+)?", (text or "").replace(",", "")))
 def output_ok(reply, evidence_text):
     """every number in the reply must appear in the evidence -> returns list of ungrounded numbers"""
-    return sorted(numbers_in(reply) - numbers_in(evidence_text) - set(map(Str, range(11))))
+    return sorted(numbers_in(reply) - numbers_in(evidence_text) - set(map(str, range(11))))
 
 if __name__ == "__main__":
     print(redact("My name is Rahul Verma, call +91 99000000 or r@x.com, aadhar 5555 4444 3333 2222"))

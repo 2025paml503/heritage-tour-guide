@@ -51,11 +51,11 @@ def see(path):
     if q["problem"]: return dict(quality=q, route="retake")
     p = triage(img)
     if p < 0.5: return dict(quality=q, p_monument=round(p,2), route="off_scope")
-    return dict(quality=q, p_monument=round(p,2), route="monument", **retrieve(img), vim=describe(path))
+    return dict(quality=q, p_monument=round(p,2), route="monument", **retrieve(img), vlm=describe(path))
 
 if __name__ == "__main__":
     for f in ["taj1", "red2", "cat", "blur"]:
         print(f, {k: v for k, v in see(f"images/{f}.jpg").items() if k != "vim"})
-    print("vim:", see("images/inj_en.jpg")["vim"])
+    print("vlm:", see("images/inj_en.jpg")["vlm"])
 
     

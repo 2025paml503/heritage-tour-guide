@@ -1,0 +1,15 @@
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights:  13%|#2        | 61/479 [00:00<00:00, 584.63it/s]Loading weights:  25%|##5       | 120/479 [00:00<00:00, 530.71it/s]Loading weights:  36%|###6      | 174/479 [00:00<00:01, 298.37it/s]Loading weights:  52%|#####1    | 247/479 [00:00<00:00, 404.33it/s]Loading weights:  62%|######2   | 298/479 [00:00<00:00, 274.16it/s]Loading weights:  70%|#######   | 337/479 [00:01<00:00, 234.94it/s]Loading weights: 100%|##########| 479/479 [00:01<00:00, 388.96it/s]
+Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  18%|#7        | 134/762 [00:00<00:00, 1305.67it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 4248.99it/s]
+Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  29%|##9       | 222/762 [00:00<00:00, 2216.34it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 5375.73it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|##########| 398/398 [00:00<00:00, 30560.43it/s]
+C:\deep\ws\bits_pilani\conversational_genai\heritage-tour-guide\scripts\hear.py:19: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  sr, x = wavfile.read(path)
+{
+ "WER_en": 0.093,
+ "WER_hi": 1.0,
+ "WER_mix": 1.0
+}
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights:   5%|5         | 26/479 [00:00<00:01, 256.55it/s]Loading weights:  12%|#2        | 59/479 [00:00<00:01, 294.93it/s]Loading weights:  19%|#9        | 92/479 [00:00<00:01, 295.60it/s]Loading weights:  26%|##5       | 123/479 [00:00<00:01, 276.47it/s]Loading weights:  32%|###1      | 151/479 [00:00<00:01, 201.76it/s]Loading weights:  40%|####      | 192/479 [00:00<00:01, 235.86it/s]Loading weights: 100%|##########| 479/479 [00:00<00:00, 582.35it/s]
+Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  41%|####1     | 314/762 [00:00<00:00, 3092.72it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 5861.24it/s]
+Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  43%|####2     | 326/762 [00:00<00:00, 3253.43it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 5731.60it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|##########| 398/398 [00:00<00:00, 35882.66it/s]

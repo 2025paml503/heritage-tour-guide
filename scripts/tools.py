@@ -22,9 +22,11 @@ class RouteArgs(BaseModel):
     stops: List[Mon] = Field(min_length=1, max_length=4, description="monuments to visit")
 
 class BookArgs(BaseModel):
-    model_config = ConfigDict(extra=:"forbid")
-    name: Mon; date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
-    visitor: Visitor; count: int = Field(ge=1, le=10, description="1-10 tickets to book")
+    model_config = ConfigDict(extra="forbid")
+    name: Mon = Field(description="monument id")
+    date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$", description="YYYY-MM-DD")
+    visitor: Visitor = Field(description="indian or foreign")
+    count: int = Field(ge=1, le=10, description="1-10 tickets to book")
 
 def km(a,b):
     la1, lo1, la2, lo2 = map(math.radians, a + b)
@@ -35,16 +37,15 @@ def get_monument_info(a: InfoArgs):
     m = MON[a.name]; return dict(id=f"DB:{a.name}", name=m["en"], name_hi=m["hi"], city=m["city"], built=m["year"], built_by=m["by"])
 
 def get_timings_tickets(a: TimingArgs):
-    monument = MON[a.name] 
-    r = dict(id=f"DB:{a.name}", name=m["en"], open=m["open"], close = m["close"], closed_on=m["closed"], fee_inr=m["fee"])
-    if a.date:
-        date = datetime.datetime.strptime(a.date, "%Y-%m-%d").date()
-        return monument.get_timing(date)
-    return monument.get_timing(TODAY)
+    m = MON[a.name]
+    date = datetime.datetime.strptime(a.date, "%Y-%m-%d").date() if a.date else TODAY
+    open_today = m["closed"].lower() != date.strftime("%A").lower()
+    return dict(id=f"DB:{a.name}", name=m["en"], opens=m["open"], closes=m["close"],
+                closed_on=m["closed"], fee_inr=m["fee"], date=date.isoformat(), open_today=open_today)
 
 def plan_route(a: RouteArgs):
     stops = [MON[s] for s in a.stops]
-    route = [MON[a.start]] + stops
+    route = [PLACES[a.start]] + stops
     total_distance = sum(km((route[i]["lat"], route[i]["lon"]), (route[i+1]["lat"], route[i+1]["lon"])) for i in range(len(route)-1))
     return dict(start=route[0]["en"], stops=[s["en"] for s in stops], total_distance_km=round(total_distance, 2))
 
@@ -54,14 +55,16 @@ def book_tickets(a: BookArgs):
     else: fee = m["fee"]["foreign"]
     return dict(id=f"DB:{a.name}", name=m["en"], visitor=a.visitor, count=a.count, fee_inr=fee)
 
-TOOLS = {
-    "get_monument_info": get_monument_info,
-    "get_timings_tickets": get_timings_tickets,
-    "plan_route": plan_route,
-    "book_tickets": book_tickets
+TOOL_SPECS = {
+    "get_monument_info": (InfoArgs, get_monument_info, "Get a monument's name, city, year built and builder."),
+    "get_timings_tickets": (TimingArgs, get_timings_tickets, "Opening hours and ticket fees; optionally check if open on a given date (YYYY-MM-DD)."),
+    "plan_route": (RouteArgs, plan_route, "Plan a tour route from a start place to up to 4 monuments."),
+    "book_tickets": (BookArgs, book_tickets, "Book 1-10 tickets for a monument on a date.")
 }
 
-SCHEMAS = [{"type": "function", "function": {"name": n, "description": d, "parameters": M.model_json_schema()}} for n, (M, f, d, _) in TOOLS.items()]
+TOOLS = {n: f for n, (M, f, d) in TOOL_SPECS.items()}
+
+SCHEMAS = [{"type": "function", "function": {"name": n, "description": d, "parameters": M.model_json_schema()}} for n, (M, f, d) in TOOL_SPECS.items()]
 
 if __name__ == "__main__":
     print(get_timings_tickets(TimingArgs(name="red_fort", date="2026-12-28")))

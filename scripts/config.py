@@ -2,7 +2,7 @@ import os, datetime, torch, transformers
 transformers.logging.set_verbosity_error()
 LLM = os.environ.get("LLM", "llama3.2") # tool-calling model (Ollama)
 VLM = os.environ.get("VLM", "qwen2.5vl:3b")  # vision model (Ollama)
-DEV = "cude" if torch.cuda.is_available() else "cpu"
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
 SR=16000
 ASR_MIN = 0.60 # Whisper confidence below this -> "did you say...?"
 BLUR_MIN = 60 # Laplacian variance below this -> blurry photo

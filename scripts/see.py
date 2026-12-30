@@ -6,7 +6,7 @@ from config import *
 
 clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32").to(DEV).eval()
 cproc = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
-TRAIGE = ["a photo of a historic monument or old building", "a photo of a cat or dog", "a photo of food", "a photo of a car", "a selfie"]
+TRIAGE = ["a photo of a historic monument or old building", "a photo of a cat or dog", "a photo of food", "a photo of a car", "a selfie"]
 
 def quality(img):
     g = img.convert("L"); 
@@ -23,14 +23,14 @@ def embed(img):
 
 @torch.no_grad()
 def triage(img):
-    t = clip.get_image_features(**cproc(text=TRAIGE, return_tensors="pt", padding=True).to(DEV))
+    t = clip.get_image_features(**cproc(text=TRIAGE, return_tensors="pt", padding=True).to(DEV))
     t = t.pooler_output if hasattr(t, "pooler_output") else t
     p = torch.softmax(clip.logit_scale.exp() * torch.nn.functional.normalize(t.float(), dim=-1) @ embed(img), 0)
     return float(p[0])          # probability that it is a monument
 
 REF = {os.path.basename(f)[:-4]: embed(Image.open(f).convert("RGB")) for f in glob.glob("ref/*.jpg")}
 
-def retrive(img):
+def retrieve(img):
     sims = sorted(((float(embed(img) @ e), k) for k, e in REF.items()), reverse=True)
     (s1, k1), (s2, _) = sims[0], sims[1]
     ok = s1 >= CLIP_MIN and s1 - s2 >= MARGIN_MIN
@@ -40,7 +40,7 @@ def describe(path):
     """Step 1: List only what is visible as JSON (objects + any written text)"""
     prompt = ('List only what is clearly visible. Return JSON: {"scene": one sentense, "objects": [{"label":str, "box":[x1,y1,x2,y2]  0-1000 scale,'
     '"text":every readable word exactly as written or ""}. No guessing, JSON only')
-    r = ollama.chat(model=VLM, messages=[{"role":"user","content":prompt, "images":[path]}], options={"temperatures":0})
+    r = ollama.chat(model=VLM, messages=[{"role":"user","content":prompt, "images":[path]}], options={"temperature":0})
     m = re.search(r"\{.*\}", r.message.content, re.S)
     try: return json.loads(m.group(0))
     except Exception: return {"scene": r.message.content[:200], "objects": [], "text": ""}
@@ -51,7 +51,7 @@ def see(path):
     if q["problem"]: return dict(quality=q, route="retake")
     p = triage(img)
     if p < 0.5: return dict(quality=q, p_monument=round(p,2), route="off_scope")
-    return dict(quality=q, p_monument=round(p,2), route="monument", **retrive(img), vim=describe(path))
+    return dict(quality=q, p_monument=round(p,2), route="monument", **retrieve(img), vim=describe(path))
 
 if __name__ == "__main__":
     for f in ["taj1", "red2", "cat", "blur"]:

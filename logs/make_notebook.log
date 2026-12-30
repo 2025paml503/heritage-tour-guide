@@ -1,0 +1,8 @@
+MP2.ipynb: 24 cells
+cell1 source:
+import os, sys
+os.makedirs('logs', exist_ok=True)
+sys.path.insert(0, os.path.abspath('scripts'))   # the helper modules live in scripts/
+from IPython.display import Audio, display
+from PIL import Image
+DONE 

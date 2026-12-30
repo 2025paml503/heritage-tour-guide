@@ -16,7 +16,7 @@ CELLS = [
 ("# 11. Evaluation\nWER per language, 30-turn test set, 15 attacks (guardrails off/on), 15 harmless inputs, CLIP triage ON vs OFF with 95% Wilson intervals.", "evaluate.py"),
 ]
 nb = nbf.v4.new_notebook(); nb.cells.append(nbf.v4.new_markdown_cell(CELLS[0][0]))
-nb.cells.append(nbf.v4.new_code_cell("import os\nos.makedirs('logs', exist_ok=True)\nfrom IPython.display import Audio, display\nfrom PIL import Image"))
+nb.cells.append(nbf.v4.new_code_cell("import os, sys\nos.makedirs('logs', exist_ok=True)\nsys.path.insert(0, os.path.abspath('scripts'))   # the helper modules live in scripts/\nfrom IPython.display import Audio, display\nfrom PIL import Image"))
 for md, f in CELLS[1:]:
     nb.cells.append(nbf.v4.new_markdown_cell(md))
     if f == "DEMO":

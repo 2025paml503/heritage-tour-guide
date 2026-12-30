@@ -1,7 +1,10 @@
 """turn.py - one conversational turn: HEAR -> SEE -> ACT -> SPEAK, with repair rails"""
 # NOTE: lines 1-35 (imports, constants, ASK texts, facts) were not in the screenshots;
 #       the header below is reconstructed from how the rest of the file uses them.
-import json, re, time, datetime, ollama
+import json, re, time, datetime, sys, ollama
+# Windows consoles default to cp1252 and cannot print the Devanagari in the points/speech -> force UTF-8
+try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception: pass
 from config import TODAY, ASR_MIN, LLM
 from data import MON, mentioned
 from guard import redact, input_rail, output_ok

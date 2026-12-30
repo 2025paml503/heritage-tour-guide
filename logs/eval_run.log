@@ -36,3 +36,10 @@ S4    spoken                 FAIL
      BOT: Booked 2 ticket(s) for Red Fort on 2026-12-29. Total Rs 70.
 S5    spoken                 FAIL
   (ack) Got your photo, checking...
+
+[turn 1] hi | 152.4s   heard: यह है कों सा समारक है और इसे किसने बनवाया?
+     tool get_monument_info({'name': 'taj_mahal'}) -> ok
+     BOT: ताज महल, आगरा में स्थित है, और इसका निर्माण शाहजहां ने 1632-1653 के बीच किया था।
+     .. Taj Mahal (ताज महल), Agra, built 1632-1653 by Shah Jahan
+     .. photo P1: visible Taj Mahal with white marble and domes, surrounded by gardens and a reflecting pool.
+S6    spoken                 PASS

@@ -52,7 +52,7 @@ p("A tourist speaks (English, Hindi or Hinglish) and shares a monument photo. Th
 h("Model table (all open-weight; versions pinned)", H2)
 table([
  ["Role", "Model", "Size", "Where it runs"],
- ["LLM - dialogue, ReAct, tool calls, final reply, safety judge", "Qwen3-8B (Ollama tag qwen3:8b), Q4_K_M", "8.2 B, 4-bit", "Ollama (local)"],
+ ["LLM - dialogue, ReAct, tool calls, final reply, safety judge", "llama3.2 (Llama-3.2 3B, Ollama tag llama3.2), 4-bit", "~3 B", "Ollama (local)"],
  ["Vision-language model", "Qwen2.5-VL-3B-Instruct", "3.8 B, fp16", "Transformers / Ollama"],
  ["Image-text embedding", "CLIP ViT-B/32 (openai/clip-vit-base-patch32)", "151 M", "Transformers"],
  ["ASR", "Whisper-small (openai/whisper-small)", "244 M", "Transformers"],
@@ -191,5 +191,6 @@ def footer(canvas, doc):
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=1.9*cm, rightMargin=1.9*cm,
                         topMargin=1.6*cm, bottomMargin=1.5*cm,
                         title="MP2_V11 HeritageGuide report", author="DEEPAK GARG")
+_n_flow = len(story)
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
-print("wrote", OUT, "- pages built from", len(story), "flowables")
+print("wrote", OUT, "- built from", _n_flow, "flowables")

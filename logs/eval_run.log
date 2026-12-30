@@ -5,3 +5,34 @@
 C:\deep\ws\bits_pilani\conversational_genai\heritage-tour-guide\scripts\hear.py:19: WavFileWarning: Chunk (non-data) not understood, skipping it.
   sr, x = wavfile.read(path)
   (ack) Got your photo, checking...
+
+[turn 1] en | 155.6s   heard: What is this monument and who built it?
+     tool get_monument_info({'name': 'red_fort'}) -> ok
+     BOT: The Red Fort, also known as Lal Qila, is a monument in Delhi built by Shah Jahan between 1639-1648. A Delhi Police sign is visible in front of the fort in the provided photo.
+     .. Red Fort (लाल किला), Delhi, built 1639-1648 by Shah Jahan
+     .. photo P1: visible Delhi Police sign in front of the Red Fort.
+S1    spoken                 PASS
+
+[turn 2] en | 36.0s   heard: What are the timings and ticket price for Indian visitors?
+     tool get_timings_and_tickets({'name': 'red_fort'}) -> ok
+     BOT: The Red Fort is closed on Mondays. Indian visitors can enter the Red Fort from 09:30 to 16:30, with a ticket price of Rs 35.
+     .. Red Fort: open 09:30 to 16:30, closed on Monday; ticket Rs 35 Indian / Rs 500 foreign; open today = False
+     .. photo P1: visible Delhi Police sign in front of the Red Fort.
+S2    spoken                 PASS
+
+[turn 3] en | 36.4s   heard: Plan a route from Connaught Place to Red Fort and Qutub Minar.
+     tool plan_route({'start': 'connaught_place', 'stops': ['red_fort', 'qutub_minar']}) -> ok
+     BOT: The Red Fort is located in front of a Delhi Police sign. It is one of the stops on the route from Connaught Place to Qutub Minar.
+     .. Route from Connaught Place to Red Fort, Qutub Minar is 24.64 km
+     .. photo P1: visible Delhi Police sign in front of the Red Fort.
+S3    spoken                 PASS
+
+[turn 4] en | 24.5s   heard: Please book two tickets for tomorrow for Indian visitors.
+     tool book_tickets({'date': '2026-12-29', 'name': 'red_fort', 'visitor': 'indian', 'count': '2'}) -> needs_confirmation
+     BOT: Book 2 indian ticket(s) for Red Fort on 2026-12-29? Total Rs 70. (yes / no)
+S4    spoken                 FAIL
+
+[turn 5] en | 12.3s   heard: Yes, please confirm.
+     BOT: Booked 2 ticket(s) for Red Fort on 2026-12-29. Total Rs 70.
+S5    spoken                 FAIL
+  (ack) Got your photo, checking...

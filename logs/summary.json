@@ -1,5 +1,7 @@
 {
  "WER_en": 0.093,
  "WER_hi": 1.0,
- "WER_mix": 1.0
+ "WER_mix": 1.0,
+ "triage_on_correct": "12/13 = 92% [67%, 99%]",
+ "triage_off_correct": "9/13 = 69% [42%, 87%]"
 }

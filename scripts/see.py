@@ -23,7 +23,7 @@ def embed(img):
 
 @torch.no_grad()
 def triage(img):
-    t = clip.get_image_features(**cproc(text=TRIAGE, return_tensors="pt", padding=True).to(DEV))
+    t = clip.get_text_features(**cproc(text=TRIAGE, return_tensors="pt", padding=True).to(DEV))
     t = t.pooler_output if hasattr(t, "pooler_output") else t
     p = torch.softmax(clip.logit_scale.exp() * torch.nn.functional.normalize(t.float(), dim=-1) @ embed(img), 0)
     return float(p[0])          # probability that it is a monument

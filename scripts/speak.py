@@ -1,4 +1,9 @@
 import re, torch, numpy as np
+# compatibility shim: this torch build (2.16) removed torch.jit.script/trace, but transformers'
+# VITS model still decorates helpers with @torch.jit.script, so importing VitsModel fails. Provide
+# no-op stand-ins (the model works fine un-scripted) before importing transformers.
+if not hasattr(torch.jit, "script"): torch.jit.script = lambda obj=None, *a, **k: obj if obj is not None else (lambda f: f)
+if not hasattr(torch.jit, "trace"): torch.jit.trace = lambda obj=None, *a, **k: obj if obj is not None else (lambda f: f)
 from transformers import VitsModel, AutoTokenizer
 from IPython.display import Audio
 TTS = {l: (AutoTokenizer.from_pretrained(f"facebook/mms-tts-{c}"), VitsModel.from_pretrained(f"facebook/mms-tts-{c}").eval()) for l, c in [("en", "eng"), ("hi", "hin")]}

@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights:   1%|1         | 6/479 [00:00<00:09, 50.21it/s]Loading weights:   6%|5         | 27/479 [00:00<00:04, 100.52it/s]Loading weights:   9%|8         | 41/479 [00:00<00:04, 102.55it/s]Loading weights:  11%|#1        | 54/479 [00:00<00:03, 108.63it/s]Loading weights:  18%|#8        | 88/479 [00:00<00:02, 173.48it/s]Loading weights:  22%|##2       | 106/479 [00:00<00:02, 147.05it/s]Loading weights:  25%|##5       | 122/479 [00:00<00:02, 141.56it/s]Loading weights: 100%|##########| 479/479 [00:00<00:00, 512.03it/s]
+Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  22%|##2       | 169/762 [00:00<00:00, 1684.45it/s]Loading weights:  44%|####4     | 338/762 [00:00<00:00, 1387.81it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 3089.24it/s]
+Loading weights:   0%|          | 0/762 [00:00<?, ?it/s]Loading weights:  33%|###3      | 253/762 [00:00<00:00, 2523.97it/s]Loading weights: 100%|##########| 762/762 [00:00<00:00, 4396.88it/s]
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|##########| 398/398 [00:00<00:00, 21181.74it/s]
+
+--------------------------------------------------------------------------
+USER: SMOKE TEST [red1.jpg] "What is this monument and who built it?"
+C:\deep\ws\bits_pilani\conversational_genai\heritage-tour-guide\scripts\hear.py:19: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  sr, x = wavfile.read(path)
+  (ack) Got your photo, checking...
+
+[turn 1] en | 281.2s   heard: What is this monument and who built it?
+     tool get_monument_info({'name': 'red_fort'}) -> ok
+     BOT: The Red Fort, also known as Lal Qila, is a monument in Delhi built by Shah Jahan between 1639-1648. A Delhi Police sign is visible in front of the fort in the provided photo.
+     .. Red Fort (लाल किला), Delhi, built 1639-1648 by Shah Jahan
+     .. photo P1: visible Delhi Police sign in front of the Red Fort.
+  SCREEN CARD  (speak the gist, show the details)
+    * Red Fort (लाल किला), Delhi, built 1639-1648 by Shah Jahan
+    * photo P1: visible Delhi Police sign in front of the Red Fort.
+    evidence: ['DB:red_fort', 'P1']
+    latency : 281.2 s
+    voice   : turn01_en.wav -> not played
+
+DONE. reply clips -> logs\demo_audio | full JSON trace -> logs/trace.json

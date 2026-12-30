@@ -11,6 +11,7 @@ Hugging Face/Transformers); no closed API is used anywhere.
 
 ```
 MP2.ipynb          the notebook (built from scripts/ by scripts/make_notebook.py)
+DEMO_VIDEO_SCRIPT.md  shot-by-shot script for the demo video (deliverable D3)
 scripts/           all code - 10 core modules + helpers
 data/              testdata.json (30-turn set), attacks.json (15), harmless.json (15),
                    monuments.json (unused placeholder)
@@ -37,6 +38,7 @@ problem_statement/ the assignment PDF
 | `agent.py` | guarded ReAct loop (max 5 steps; repetition, per-tool failure, timeout; grounding; confirmation gate) |
 | `turn.py` | one conversational turn: HEAR -> RAIL -> SEE -> ACT -> GROUND -> SPEAK, with repairs R1-R3 |
 | `evaluate.py` | WER + 30-turn test set + attack A/B + CLIP-triage A/B -> logs/summary.json |
+| `demo.py` | runs the scripted demo conversation, prints a screen card, plays + saves the TTS clips (recording helper for the demo video) |
 | `make_notebook.py` | builds MP2.ipynb from the .py files (each file = one code cell) |
 | `draw_architecture.py` | draws diagram/architecture.png (+ .pdf) |
 | `build_report.py` | builds report/MP2_V11_report.pdf (reportlab) |
